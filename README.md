@@ -33,16 +33,20 @@ Also create `zshrc/noGit/foo/Config` dirs to have anything that you could use lo
 
 ### Neovim
 
-#### NvChad from local config to package?
+#### Neovim / NvChad (v2.5) and vim
 
-If you are using [nvchad](https://nvchad.com/docs/quickstart/install) be sure to move [nvim 0.9.0](https://github.com/neovim/neovim/releases/tag/v0.9.1) to `~/.local/bin/` and create a symbolic link, like `ln -s $HOME/.local/bin/nvim.appimage $HOME/.local/bin/nvim`
+Install [NvChad v2.5](https://nvchad.com/docs/quickstart/install) (needs nvim >= 0.11). Package config lives in `.config/nvim/` and mirrors `~/.config/nvim/`. Only `init.lua`, `.stylua.toml`, `lazy-lock.json` and `lua/` are synced.
 
 ```
-source_nvchad_updates # source the nvchad updates scripts if already in local
-source ${DOTFILES_PACKAGE_DIR}/scripts/nvchad_updates.sh # source the same but from package
+source_neovim_and_vim_updates # source the updates script if already in local
+source ${DOTFILES_PACKAGE_DIR}/scripts/neovim_and_vim_updates.sh # source the same but from package
 ```
-* `nvchad_package_to_local`: Copy(override) files from package to local
-* `nvchad_local_to_package`: Copy(override) files from local to package
+* `neovim_and_vim_diff`: Show differences, changes nothing
+* `neovim_and_vim_package_to_local`: Backup `~/.config/nvim` to `~/nvim_backup/`, then copy(override) package to local
+* `neovim_and_vim_local_to_package`: Copy(override) files from local to package
+* `backup_nvim`: Backup `~/.config/nvim` only
+
+After `package_to_local`, open nvim and run `:Lazy sync`, `:MasonInstallAll`, `:TSInstallAll`.
 
 #### Scripts from package config to local?
 
